@@ -18,11 +18,14 @@ jobs:
           java-version: 17
 
       - name: Unzip mod
-        run: unzip mc_mod.zip
+        run: unzip -o mc_mod.zip
+
+      - name: Show files
+        run: ls -R
 
       - name: Build mod
         run: |
-          cd mc_mod
+          cd mc_mod || cd *
           chmod +x gradlew
           ./gradlew build
 
@@ -30,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: smartoptimizer
-          path: mc_mod/build/libs/*.jar
+          path: '**/build/libs/*.jar'
