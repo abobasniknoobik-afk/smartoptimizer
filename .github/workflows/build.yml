@@ -1,0 +1,32 @@
+name: Build Mod
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Unzip mod
+        run: unzip mc_mod.zip
+
+      - name: Build mod
+        run: |
+          cd mc_mod
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: smartoptimizer
+          path: mc_mod/build/libs/*.jar
